@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10172b" />
+  <meta name="description" content="PokéGuess Online: descubre el Pokémon secreto de tu rival." />
+  <title>PokéGuess Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PokéGuess inicio"><span class="brand-ball">✦</span><span>Poké<span>Guess</span></span></a>
+    <div class="top-actions"><span class="online-dot"></span><span id="connection-label">Modo práctica disponible</span><button id="sound-toggle" class="icon-button" title="Activar o silenciar música" aria-label="Activar o silenciar música">♫</button></div>
+  </header>
+
+  <main class="shell">
+    <section id="home-screen" class="screen active">
+      <div class="hero-copy"><div class="eyebrow">EL DESAFÍO POKÉMON</div><h1>¿Quién es ese<br><span>Pokémon?</span></h1><p>Piensa, pregunta y descubre. ¿Podrás adivinar el Pokémon secreto de tu rival?</p>
+        <div class="hero-buttons"><button id="create-room" class="btn btn-primary">Crear sala <span>↗</span></button><button id="join-toggle" class="btn btn-secondary">Unirme a una sala</button></div>
+        <div id="join-panel" class="join-panel hidden"><input id="room-code-input" maxlength="5" placeholder="CÓDIGO" autocomplete="off"/><input id="player-name-input" maxlength="16" placeholder="Tu nombre"/><button id="join-room" class="btn btn-primary">Entrar</button></div>
+        <div class="hero-note"><span>✦</span> 2 jugadores · 1 Pokémon secreto · ¡Adivina!</div>
+      </div>
+      <div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-glow"></div><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Pikachu"/><div class="floating-tag tag-top">¿Quién será?</div><div class="floating-tag tag-bottom">#0025 · PIKACHU</div></div>
+      <div class="feature-strip"><div><b>1,000+</b><span>Pokémon disponibles</span></div><div><b>9</b><span>Generaciones</span></div><div><b>∞</b><span>Formas de jugar</span></div></div>
+    </section>
+
+    <section id="game-screen" class="screen">
+      <div class="game-heading"><div><div class="eyebrow">PARTIDA EN CURSO</div><h2>Duelo Pokémon</h2></div><div class="room-pill">SALA <b id="room-code-label">-----</b><button id="copy-code" title="Copiar código">▢</button></div></div>
+      <div class="status-row"><div class="player-chip"><span class="avatar">⚡</span><div><small>TÚ</small><b id="my-name">Jugador 1</b></div></div><div class="turn-status" id="turn-status">Esperando rival…</div><div class="player-chip rival"><span class="avatar">✦</span><div><small>RIVAL</small><b id="rival-name">Esperando...</b></div></div></div>
+      <div id="waiting-banner" class="waiting-banner">Comparte el código de sala con tu rival. La partida comenzará cuando se una.</div>
+      <div class="secret-area"><div class="secret-card"><div class="secret-icon">?</div><div><small>TU POKÉMON SECRETO</small><b id="secret-label">Elige una carta del tablero</b></div><button id="change-secret" class="text-button">Cambiar</button></div><div class="secret-card rival-secret"><div class="secret-icon">◈</div><div><small>POKÉMON DEL RIVAL</small><b id="rival-secret-label">Todavía es un misterio</b></div></div></div>
+      <div class="game-layout"><section class="board-panel"><div class="board-toolbar"><div><h3>Tu Pokédex</h3><p>Selecciona las cartas que quieras descartar.</p></div><div class="board-tools"><input id="pokemon-search" placeholder="Buscar Pokémon..."/><select id="type-filter"><option value="all">Todos los tipos</option></select></div></div><div id="pokemon-board" class="pokemon-board"><div class="loading-state"><div class="loader"></div><span>Cargando Pokémon...</span></div></div><div class="board-footer"><span id="remaining-count">36 Pokémon disponibles</span><button id="reset-board" class="text-button">Reiniciar descartes</button></div></section>
+        <aside class="duel-sidebar"><div class="question-card"><div class="sidebar-title"><h3>Haz una pregunta</h3><span>01</span></div><p>Elige una pregunta rápida o escribe la tuya.</p><div class="quick-questions"><button data-question="¿Es de tipo fuego?">🔥 Tipo fuego</button><button data-question="¿Es legendario?">⭐ Legendario</button><button data-question="¿Tiene evolución?">🧬 Evoluciona</button><button data-question="¿Es de la generación 1?">🔴 Gen. 1</button><button data-question="¿Es de tipo agua?">💧 Tipo agua</button><button data-question="¿Tiene dos tipos?">♊ Dos tipos</button></div><div class="custom-question"><input id="custom-question-input" maxlength="100" placeholder="Escribe tu pregunta..."/><button id="send-question" aria-label="Enviar pregunta">➤</button></div><div id="question-feedback" class="feedback"></div></div>
+          <div class="answer-card"><div class="sidebar-title"><h3>Respuesta del rival</h3><span>02</span></div><p id="pending-question">Cuando tu rival te pregunte o intente adivinar, responde aquí.</p><div class="answer-buttons"><button id="answer-yes" class="btn btn-yes" disabled>SÍ</button><button id="answer-no" class="btn btn-no" disabled>NO</button></div></div>
+          <div class="guess-card"><div class="sidebar-title"><h3>¿Ya lo sabes?</h3><span>03</span></div><p>Haz tu intento cuando estés seguro.</p><select id="guess-select"><option value="">Selecciona un Pokémon...</option></select><button id="make-guess" class="btn btn-primary full" disabled>¡Adivinar!</button></div>
+        </aside></div>
+      <div id="activity-log" class="activity-log"><b>Actividad</b><span>La aventura está por comenzar.</span></div>
+    </section>
+  </main>
+  <footer><span>PokéGuess Online</span><span>Hecho para entrenadores · Proyecto fan no oficial</span></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
